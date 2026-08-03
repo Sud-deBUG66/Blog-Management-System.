@@ -18,6 +18,7 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
 app.use(express.static("public"));
+app.use("/uploads", express.static("uploads"));
 app.use(expressEjsLayouts);
 app.set("views", path.join(__dirname, "views"));
 app.set("layout", "layouts/main");

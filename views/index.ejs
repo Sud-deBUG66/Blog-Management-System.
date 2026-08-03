@@ -7,3 +7,51 @@
 <div class="latest_posts">
     <h2 class="lastest_title">latest posts</h2>
 </div>
+<div class="blog-container">
+
+    <% posts.forEach(post=> { %>
+
+        <div class="blog-card">
+
+            <div class="blog-image">
+                <img src="<%= post.image %>" alt="<%= post.title %>">
+            </div>
+
+            <div class="blog-content">
+
+                <span class="category">
+                    <%= post.category %>
+                </span>
+
+                <h2>
+                    <%= post.title %>
+                </h2>
+
+                <p>
+                    <%= post.content.substring(0,100) %>...
+                </p>
+
+                <div class="blog-info">
+
+                    <span>
+                        <%= post.author %>
+                    </span>
+                    <span>•</span>
+                    <span>
+                        <%= new Date(post.created_at).toLocaleString('en-IN', { day: '2-digit' , month: 'short' ,
+                            year: 'numeric' , hour: '2-digit' , minute: '2-digit' }) %>
+                    </span>
+
+                </div>
+
+                <a class="read-btn" href="/post/<%= post.id %>">
+                    Read More <span><i class="fa-solid fa-paper-plane"></i></span>
+                </a>
+
+            </div>
+
+        </div>
+
+    <% }) %>
+
+</div>
