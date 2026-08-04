@@ -1,0 +1,73 @@
+<div class="main">
+    <h1 class="main_heading">THE BLOG</h1>
+</div>
+
+<hr class="divider">
+
+<div class="latest_posts">
+    <h2 class="lastest_title">
+        Serach Results for <%= searchTerm %>
+    </h2>
+</div>
+
+<div class="blog-container">
+
+    <% if (data.length > 0) { %>
+
+        <% data.forEach(post => { %>
+
+            <div class="blog-card">
+
+                <div class="blog-image">
+                    <img src="<%= post.image %>" alt="<%= post.title %>">
+                </div>
+
+                <div class="blog-content">
+
+                    <span class="category">
+                        <%= post.category %>
+                    </span>
+
+                    <h2>
+                        <%= post.title %>
+                    </h2>
+
+                    <p>
+                        <%= post.content.substring(0, 100) %>...
+                    </p>
+
+                    <div class="blog-info">
+                        <span><%= post.author %></span>
+                        <span>•</span>
+                        <span>
+                            <%= new Date(post.created_at).toLocaleString('en-IN', {
+                                day: '2-digit',
+                                month: 'short',
+                                year: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                            }) %>
+                        </span>
+                    </div>
+
+                    <a href="/post/<%= post.id %>" class="read-btn">
+                        Read More
+                        <span><i class="fa-solid fa-paper-plane"></i></span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        <% }) %>
+
+    <% } else { %>
+
+        <div class="no-results">
+            <h2>No Posts Found</h2>
+            <p>Try another keyword.</p>
+        </div>
+
+    <% } %>
+
+</div>

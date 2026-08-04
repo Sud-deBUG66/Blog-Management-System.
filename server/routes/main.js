@@ -1,11 +1,12 @@
 import express from "express";
 const router = express.Router();
-import {getPosts,createPost,getPostById} from "../models/post.js";
+import { getPosts, createPost, getPostById } from "../models/post.js";
 import upload from "../config/multer.js";
+import { pool } from "../config/db.js";
 
 
 // get all posts
-router.get("", async (req, res) => {
+router.get("/", async (req, res) => {
     const posts = await getPosts();
     const locals = {
         title: "Blog Management System",
@@ -15,15 +16,42 @@ router.get("", async (req, res) => {
 });
 
 
+
+// get all posts search
+router.post("/search", async (req, res) => {
+    try {
+        const searchTerm = req.body.searchTerm;
+
+        const result = await pool.query(
+            `SELECT * FROM posts
+             WHERE title ILIKE $1
+             OR content ILIKE $1
+             OR category ILIKE $1
+             ORDER BY created_at DESC`,
+            [`%${searchTerm}%`]
+        );
+
+        res.render("search", {
+            data: result.rows,
+            searchTerm
+        });
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Server Error");
+    }
+});
+
+
 // OPEN EDITOR PAGE
-router.get("/editor", async (req, res) => {
+router.get("/editor", (req, res) => {
     res.render("editor");
 });
 
 router.post("/editor", upload.single("image"), async (req, res) => {
-    const {title, content,author,category} = req.body;
+    const { title, content, author, category } = req.body;
     const image = "/uploads/blog-images/" + req.file.filename;
-    await createPost(title,content,author,image,category);
+    await createPost(title, content, author, image, category);
     res.redirect("/");
 });
 
@@ -38,8 +66,7 @@ router.get("/post/:id", async (req, res) => {
     res.render("post", { post });
 });
 
-
-router.get("/profile", async (req, res) => {
+router.get("/profile", (req, res) => {
     res.render("profile");
 });
 
