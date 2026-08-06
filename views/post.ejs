@@ -1,55 +1,70 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= post.title %></title>
+<div class="post-page">
 
-    <link rel="stylesheet" href="/css/post.css">
-   
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-</head>
-<body>
+    <!-- Left Side -->
+    <div class="post-container">
 
-<div class="post-container">
-    <img class="cover-image" src="<%= post.image %>" alt="<%= post.title %>">
+        <img class="cover-image" src="<%= post.image %>" alt="<%= post.title %>">
 
-    <span class="category">
-        <%= post.category %>
-    </span>
+        <span class="category">
+            <%= post.category %>
+        </span>
 
-    <h1>
-        <%= post.title %>
-    </h1>
+        <h1><%= post.title %></h1>
 
-    <div class="content">
-        <p>
-            <%= post.content %>
-        </p>
+        <div class="post-meta">
+            <span>
+                <i class="fa-solid fa-user"></i>
+                <%= post.author %>
+            </span>
+
+            <span>
+                <i class="fa-solid fa-calendar"></i>
+                <%= new Date(post.created_at).toLocaleDateString('en-IN',{
+                    day:'2-digit',
+                    month:'short',
+                    year:'numeric'
+                }) %>
+            </span>
+
+            <span>
+                <i class="fa-solid fa-clock"></i>
+                <%= new Date(post.created_at).toLocaleTimeString('en-IN',{
+                    hour:'2-digit',
+                    minute:'2-digit',
+                    hour12:true
+                }) %>
+            </span>
+        </div>
+
+        <div class="content">
+            <p><%= post.content %></p>
+        </div>
+
     </div>
 
-    <div class="post-meta">
-        <span>
-            <i class="fa-solid fa-user"></i>
-            <%= post.author %>
-        </span>
-        <span>
-            <%= new Date(post.created_at).toLocaleString('en-IN', {
-                day: '2-digit',
-                month: 'short',
-                year: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit'
-            }) %>
-        </span>
-    </div>
 
-    <a class="back-btn" href="/">
-        ← Back to Home
-    </a>
+    <!-- Right Side -->
+    <aside class="actions-card">
+
+        <h3>Actions</h3>
+
+        <a href="/edit/<%= post.id %>" class="action-btn edit">
+            <i class="fa-solid fa-pen"></i>
+            Edit Post
+        </a>
+
+        <form action="/delete/<%= post.id %>?_method=DELETE" method="POST">
+            <button class="action-btn delete">
+                <i class="fa-solid fa-trash"></i>
+                Delete Post
+            </button>
+        </form>
+
+        <a href="/" class="action-btn back">
+            <i class="fa-solid fa-house"></i>
+            Back Home
+        </a>
+
+    </aside>
 
 </div>
-
-</body>
-</html>
