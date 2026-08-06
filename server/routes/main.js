@@ -44,11 +44,11 @@ router.post("/search", async (req, res) => {
 
 
 // OPEN EDITOR PAGE
-router.get("/editor", (req, res) => {
-    res.render("editor");
+router.get("/Create", (req, res) => {
+    res.render("create");
 });
 
-router.post("/editor", upload.single("image"), async (req, res) => {
+router.post("/Create", upload.single("image"), async (req, res) => {
     const { title, content, author, category } = req.body;
     const image = "/uploads/blog-images/" + req.file.filename;
     await createPost(title, content, author, image, category);

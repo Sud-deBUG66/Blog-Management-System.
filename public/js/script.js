@@ -24,7 +24,7 @@ document.addEventListener("keydown", (e) => {
     }
 });
 
-/*--------- editor write --------*/
+/*---------  create write --------*/
 
 const writeTab = document.getElementById("writeTab");
 const previewTab = document.getElementById("previewTab");

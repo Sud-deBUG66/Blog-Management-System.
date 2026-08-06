@@ -37,12 +37,12 @@ body {
     align-items: center;
 }
 
-
 .header_logo {
     flex: 1;
     text-decoration: none;
     color: #111827;
-    font-size: 20px;
+    font-size: 25px;
+    font-weight: 600;
     letter-spacing: 1px;
 }
 
@@ -178,15 +178,27 @@ body {
 
 /*---------------main page -----------*/
 .main_heading {
-    font-size: 100px;
+    font-size: 40px;
     font-weight: 700;
     text-align: center;
     margin: 8px 0;
+}
+.main p{
+    text-align: center;
+    margin-top: 0;
 }
 
 .lastest_title {
     margin-left: 10px;
     text-transform: capitalize;
+}
+
+.main_heading .middle{
+    color: #0e2eff;
+}
+
+.main_heading .last{
+    color: rgb(243, 57, 0);
 }
 
 /* ------------blog conationer--------------- */
@@ -245,11 +257,14 @@ body {
 }
 
 .read-btn {
-    display: inline-block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     text-decoration: none;
     background: #111827;
     color: #fff;
-    padding: 10px 70px;
+    width: 100%;
+    height: 40px;
     border-radius: 8px;
 }
 
@@ -260,7 +275,7 @@ body {
 /*-------------- post ejs ---------------*/
 
 .post-container {
-    width: 900px;
+    width: 800px;
     margin: 40px auto;
     background: #fff;
     padding: 40px;
@@ -283,6 +298,7 @@ h1 {
 
 .post-meta {
     display: flex;
+    justify-content: space-between;
     gap: 25px;
     color: #666;
     margin-bottom: 20px;
@@ -305,7 +321,7 @@ h1 {
 }
 
 .back-btn:hover {
-    background: #2563eb;
+    transform:translateY(-2px);
 }
 
 /*------------- footer ---------------*/
@@ -319,7 +335,7 @@ h1 {
 
 /*------------- Editor Container------- */
 
-.editor-tabs{
+.Create-tabs{
     width:900px;
     margin:40px auto 20px;
     display:flex;
@@ -406,7 +422,7 @@ form label{
     margin-top: 20px;
 }
 
-.editor-actions{
+.Create-actions{
     margin-top:30px;
     margin-left: 60px;
     display:flex;
