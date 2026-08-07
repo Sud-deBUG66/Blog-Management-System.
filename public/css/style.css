@@ -118,56 +118,67 @@ body {
 .searchBtn:hover svg path {
     stroke: #fff;
 }
+/* ===========================
+ Search Overlay
+=========================== */
 
-.searchBar {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100vh;
-    z-index: 9999;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    opacity: 0;
-    visibility: hidden;
-    transition: .3s ease;
-    transform: translateY(-100px);
-    background-color: var(--black);
-    padding: 20px 0;
+.searchBar{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100vh;
+    padding-top: 40px;
+    background:rgba(255, 255, 255, 0.178);
+    backdrop-filter:blur(8px);
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    opacity:0;
+    visibility:hidden;
+    transition:.35s ease;
+    z-index:9999;
 }
 
-.searchBar.open {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-    transition: transform 0.1s;
+.searchBar.open{
+    opacity:1;
+    visibility:visible;
 }
 
-.searchBar .container {
-    width: 100%;
-    position: relative;
+.searchBar .container{
+    width:100%;
+    max-width:900px;
+    position:relative;
 }
 
-.search__form {
-    width: 100%;
+.search__form{
+    width:100%;
 }
 
-.search__form input {
-    width: 100%;
-    border: none;
-    border-bottom: 3px solid #ffffff;
-    background: transparent;
-    outline: none;
-    padding: 18px 0;
-    font-size: 1rem;
-    font-weight: 500;
-    color: #ffffff;
-    font-family: inherit;
+.search__form input{
+    width:100%;
+    border:none;
+    outline:none;
+    background:transparent;
+    border-bottom:3px solid #111827;
+    padding:15px 0;
+    color:#111827;
+    transition:.3s;
 }
 
-.search__form input::placeholder {
-    color: #ffecec;
-    font-weight: 400;
+.search__form input::placeholder{
+    color:#000000;
+    font-weight:500;
+}
+
+#searchClose{
+    position:absolute;
+    top:-6px;
+    right:0;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    color:#111827;
+    transition:.3s;
 }
 
 /*-------------- divider ------------------*/
@@ -424,12 +435,12 @@ h1 {
     border-bottom:3px solid #111827;
 }
 
-form{
+.create_form{
     max-width: 850px;
     margin: 50px auto;
 }
 
-form label{
+.create_form label{
     display: block;
     margin-bottom: 8px;
     font-size: 15px;
@@ -437,9 +448,9 @@ form label{
     color: #111827;
 }
 
-form input[type="text"],
-form select,
-form textarea{
+.create_form input[type="text"],
+.create_form select,
+.create_form textarea{
     width: 100%;
     padding: 14px 18px;
     border: 1px solid #d1d5db;
@@ -451,20 +462,20 @@ form textarea{
     box-sizing: border-box;
 }
 
-form textarea{
+.create_form textarea{
     resize: vertical;
     min-height: 210px;
     line-height: 1.2;
 }
 
-form input:focus,
-form textarea:focus,
-form select:focus{
+.create_form input:focus,
+.create_form textarea:focus,
+.create_form select:focus{
     border-color: #2563eb;
     box-shadow: 0 0 0 4px rgba(37,99,235,.15);
 }
 
-form input[type="file"]{
+.create_form input[type="file"]{
     width: 100%;
     padding: 12px;
     border: 2px dashed #cbd5e1;
@@ -474,41 +485,42 @@ form input[type="file"]{
     font-family: inherit;
 }
 
-form br{
+.create_form br{
     display: none;
 }
 
-form label{
+.create_form label{
     margin-top: 20px;
 }
 
 .Create-actions{
-    margin-top:30px;
+    margin-top:10px;
     margin-left: 60px;
     display:flex;
     align-items:center;
     gap:30px;
 }
 
-.cover-btn{
-    display:flex;
-    align-items:center;
-    gap:10px;
+.cover-button{
+    display: flex;
+    align-items: center;
     color:#111827;
-    padding:14px 24px;
+    padding:12px 24px;
     border-radius: 12px;
     cursor:pointer;
     font-size:15px;
-    font-weight:600;
     transition:.3s;
+    margin: 0px;
 }
 
-.cover-btn:hover{
+
+.cover-button:hover{
     background:#000000;
     color:#fff;
 }
 
-.cover-btn i{
+
+.cover-button i{
     font-size:18px;
 }
 
@@ -525,6 +537,7 @@ form label{
     font-weight:600;
     cursor:pointer;
     transition:.3s;
+    margin-top: 11px;
 }
 
 .btn2:hover{
@@ -569,3 +582,15 @@ form label{
     color:#777;
 }
 
+/* Edit Container */
+.edit-container{
+    max-width: 1200px;
+}
+
+.edit-container h1{
+    font-size:34px;
+    color:#111827;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+}
