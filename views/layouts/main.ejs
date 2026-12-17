@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,20 +6,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="<%= locals.description %>">
     <title><%= locals.title %></title>
+
     <link rel="stylesheet" href="/css/style.css">
     <script src="https://kit.fontawesome.com/40f7dbf11a.js" crossorigin="anonymous"></script>
 </head>
+
 <body>
 
-    <%- include("../partials/search.ejs") %>
+    <!-- GLOBAL SEARCH BAR -->
+    <div class="searchBar">
+        <div class="container">
+
+            <form action="/search" method="POST"
+                  class="search__form" role="search">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    name="searchTerm"
+                    placeholder="Search the site..."
+                    aria-label="Search"
+                    required
+                >
+
+                <button type="submit">Search</button>
+            </form>
+
+            <div id="searchClose">Close</div>
+
+        </div>
+    </div>
+
     <div class="container">
+
         <%- include("../partials/header.ejs") %>
+
         <main class="main">
             <%- body %>
         </main>
+
         <%- include("../partials/footer.ejs") %>
+
     </div>
 
     <script src="/js/script.js"></script>
+
 </body>
 </html>

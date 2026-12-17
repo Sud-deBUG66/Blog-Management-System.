@@ -15,7 +15,7 @@
     <form class="create_form" action="/create" method="POST" enctype="multipart/form-data">
 
         <label>Title</label><br>
-        <input type="text" name="title" placeholder="Enter blog title" required>
+        <input type="text" name="title" placeholder="Enter blog title" maxlength="150" required>
 
         <br><br>
 
@@ -37,9 +37,8 @@
 
         <br><br>
 
-        <label>Author</label><br>
-        <input type="text" name="author" placeholder="Author Name" required>
-
+        <input type="hidden" name="author" value="<%= currentUser ? currentUser.name : '' %>">
+        
         <br><br>
 
         <hr class="divider">
@@ -55,7 +54,7 @@
                 </svg>
             </label>
 
-            <input type="file" id="image" name="image" accept="image/*" required hidden>
+            <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp" required hidden>
 
             <button class="btn2" type="submit">
                 PUBLISH

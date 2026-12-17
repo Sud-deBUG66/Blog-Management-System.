@@ -1,57 +1,241 @@
-<div class="main">
-    <h1 class="main_heading">Build.<span class="middle">Learn.</span><span class="last">Share.</span></h1>
-    <p>Discover articles on JavaScript, Node.js, Express and PostgreSQL....</p>
-</div>
+<!-- HERO SECTION -->
+<section class="hero-section">
 
-<hr class="divider">
+    <div class="hero-content">
 
-<div class="latest_posts">
-    <h2 class="lastest_title">latest posts</h2>
-</div>
-<div class="blog-container">
+        <span class="hero-label">
+            <i class="fa-solid fa-pen-nib"></i>
+            YOUR DAILY DOSE OF KNOWLEDGE
+        </span>
 
-    <% posts.forEach(post=> { %>
+        <h1>
+            Ideas worth<br>
+            <span>reading and sharing.</span>
+        </h1>
 
-        <div class="blog-card">
+        <p>
+            Explore insightful articles, discover new technologies
+            and share your knowledge with the developer community.
+        </p>
 
-            <div class="blog-image">
-                <img src="<%= post.image %>" alt="<%= post.title %>">
+        <div class="hero-actions">
+            <a href="#latest" class="hero-primary-btn">
+                Explore Articles
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="/create" class="hero-secondary-btn">
+                Write a Blog
+                <i class="fa-solid fa-pen"></i>
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <strong>
+                    <%= posts ? posts.length : 0 %>+
+                </strong>
+                <span>Articles</span>
             </div>
 
-            <div class="blog-content">
+            <div>
+                <strong>Explore</strong>
+                <span>New Ideas</span>
+            </div>
+
+            <div>
+                <strong>Share</strong>
+                <span>Your Knowledge</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="hero-decoration">
+        <div class="hero-decoration-card">
+            <i class="fa-solid fa-code"></i>
+            <span>Learn. Build. Grow.</span>
+        </div>
+
+        <div class="hero-decoration-circle"></div>
+        <div class="hero-decoration-small"></div>
+    </div>
+
+</section>
+
+
+<% if (posts && posts.length> 0) { %>
+
+    <!-- FEATURED ARTICLE -->
+    <section class="featured-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">EDITOR'S PICK</span>
+                <h2>Featured Article</h2>
+            </div>
+
+            <span class="featured-number">01 / FEATURED</span>
+        </div>
+
+        <div class="featured-card">
+
+            <div class="featured-image">
+                <% if (posts[0].image) { %>
+                    <img src="<%= posts[0].image %>" alt="<%= posts[0].title %>">
+                    <% } else { %>
+                        <div class="image-placeholder">
+                            <i class="fa-regular fa-image"></i>
+                            No Image Available
+                        </div>
+                        <% } %>
+            </div>
+
+            <div class="featured-content">
 
                 <span class="category">
-                    <%= post.category %>
+                    <%= posts[0].category || "General" %>
                 </span>
 
                 <h2>
-                    <%= post.title %>
+                    <%= posts[0].title %>
                 </h2>
+
+                <p>
+                    <%= posts[0].content.length> 190
+                        ? posts[0].content.substring(0, 190) + "..."
+                        : posts[0].content %>
+                </p>
 
                 <div class="blog-info">
                     <span>
                         <i class="fa-regular fa-user"></i>
-                        <%= post.author %>
+                        <%= posts[0].author %>
                     </span>
+
                     <span>
-                        <i class="fa-solid fa-calendar"></i>
-                        <%= new Date(post.created_at).toLocaleString('en-IN', { day: '2-digit' , month: 'short' ,
-                            year: 'numeric'}) %>
+                        <i class="fa-regular fa-calendar"></i>
+                        <%= posts[0].created_at ? new Date(posts[0].created_at).toLocaleDateString('en-IN', {
+                            day: '2-digit' , month: 'short' , year: 'numeric' }) : 'Date unavailable' %>
                     </span>
                 </div>
 
-                <p>
-                    <%= post.content.substring(0,100) %>...
-                </p>
-
-                <a class="read-btn" href="/post/<%= post.id %>">
-                    Read More <span><i class="fa-solid fa-paper-plane"></i></span>
+                <a href="/post/<%= posts[0].id %>" class="featured-btn">
+                    Read Featured Article
+                    <i class="fa-solid fa-arrow-right"></i>
                 </a>
 
             </div>
 
         </div>
 
-        <% }) %>
+    </section>
 
-</div>
+
+    <!-- LATEST ARTICLES -->
+    <section class="latest-section" id="latest">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-label">FRESHLY PUBLISHED</span>
+                <h2>Latest Articles</h2>
+                <p>Discover the latest ideas from our community.</p>
+            </div>
+
+            <span class="article-count">
+                <%= posts.length %> Articles
+            </span>
+
+        </div>
+
+        <div class="blog-container">
+
+            <% posts.forEach(post=> { %>
+
+                <article class="blog-card">
+
+                    <a href="/post/<%= post.id %>" class="blog-image">
+
+                        <% if (post.image) { %>
+                            <img src="<%= post.image %>" alt="<%= post.title %>" loading="lazy">
+                            <% } else { %>
+                                <div class="image-placeholder">
+                                    No Image Available
+                                </div>
+                                <% } %>
+
+                    </a>
+
+                    <div class="blog-content">
+
+                        <span class="category">
+                            <%= post.category || "General" %>
+                        </span>
+
+                        <h2>
+                            <a href="/post/<%= post.id %>">
+                                <%= post.title %>
+                            </a>
+                        </h2>
+
+                        <p>
+                            <%= post.content.length> 110
+                                ? post.content.substring(0, 110) + "..."
+                                : post.content %>
+                        </p>
+
+                        <div class="blog-info">
+
+                            <span>
+                                <i class="fa-regular fa-user"></i>
+                                <%= post.author %>
+                            </span>
+
+                            <span>
+                                <i class="fa-regular fa-calendar"></i>
+                                <%= post.created_at ? new Date(post.created_at).toLocaleDateString('en-IN', {
+                                    day: '2-digit' , month: 'short' , year: 'numeric' }) : 'Date unavailable' %>
+                            </span>
+
+                        </div>
+
+                        <a class="read-btn" href="/post/<%= post.id %>">
+                            Read Article
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <% }) %>
+
+        </div>
+
+    </section>
+
+    <% } else { %>
+
+        <!-- EMPTY STATE -->
+        <section class="empty-state">
+
+            <div class="empty-icon">
+                <i class="fa-solid fa-pen-to-square"></i>
+            </div>
+
+            <h2>Your story starts here.</h2>
+
+            <p>
+                No articles have been published yet.
+                Be the first to share something interesting.
+            </p>
+
+            <a href="/create" class="hero-primary-btn">
+                Create Your First Blog
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </section>
+
+        <% } %>

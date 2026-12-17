@@ -1,31 +1,64 @@
+<!-- SEARCH BAR -->
+<div class="searchBar">
+    <div class="container">
+
+        <form action="/search" method="POST" class="search__form" role="search">
+
+            <input type="search" aria-label="Search" id="searchInput" name="searchTerm" placeholder="Search the site..."
+                value="<%= searchTerm || '' %>" required>
+
+            <button type="submit">Search</button>
+
+        </form>
+
+        <a href="/" id="searchClose">Close</a>
+
+    </div>
+</div>
+
+<!-- PAGE HEADING -->
 <div class="main">
     <h1 class="main_heading">THE BLOG</h1>
 </div>
 
 <hr class="divider">
 
+<!-- SEARCH RESULTS HEADING -->
 <div class="latest_posts">
     <h2 class="lastest_title">
-        Serach Results for <%= searchTerm %>
+        Search Results for <%= searchTerm %>
     </h2>
 </div>
 
+<!-- BLOG RESULTS -->
 <div class="blog-container">
 
-    <% if (data.length > 0) { %>
+    <% if (data && data.length> 0) { %>
 
-        <% data.forEach(post => { %>
+        <% data.forEach(post=> { %>
 
             <div class="blog-card">
 
                 <div class="blog-image">
-                    <img src="<%= post.image %>" alt="<%= post.title %>">
+
+                    <% if (post.image) { %>
+
+                        <img src="<%= post.image %>" alt="<%= post.title %>" loading="lazy">
+
+                        <% } else { %>
+
+                            <div class="image-placeholder">
+                                No Image Available
+                            </div>
+
+                            <% } %>
+
                 </div>
 
                 <div class="blog-content">
 
                     <span class="category">
-                        <%= post.category %>
+                        <%= post.category || "General" %>
                     </span>
 
                     <h2>
@@ -33,52 +66,48 @@
                     </h2>
 
                     <div class="blog-info">
+
                         <span>
                             <i class="fa-solid fa-user"></i>
                             <%= post.author %>
                         </span>
-            
+
                         <span>
                             <i class="fa-solid fa-calendar"></i>
-                            <%= new Date(post.created_at).toLocaleDateString('en-IN',{
-                                day:'2-digit',
-                                month:'short',
-                                year:'numeric'
-                            }) %>
+
+                            <%= post.created_at ? new Date(post.created_at).toLocaleDateString('en-IN', { day: '2-digit'
+                                , month: 'short' , year: 'numeric' }) : "Date unavailable" %>
                         </span>
-            
-                        <span>
-                            <i class="fa-solid fa-clock"></i>
-                            <%= new Date(post.created_at).toLocaleTimeString('en-IN',{
-                                hour:'2-digit',
-                                minute:'2-digit',
-                                hour12:true
-                            }) %>
-                        </span>
+
                     </div>
 
                     <p>
-                        <%= post.content.substring(0, 100) %>...
+                        <%= post.content.length> 100
+                            ? post.content.substring(0, 100) + "..."
+                            : post.content %>
                     </p>
 
                     <a href="/post/<%= post.id %>" class="read-btn">
                         Read More
-                        <span><i class="fa-solid fa-paper-plane"></i></span>
+                        <span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </span>
                     </a>
 
                 </div>
 
             </div>
 
-        <% }) %>
+            <% }) %>
 
-    <% } else { %>
+                <% } else { %>
 
-        <div class="no-results">
-            <h2>No Posts Found</h2>
-            <p>Try another keyword.</p>
-        </div>
+                    <div class="no-results">
+                        <h2>No Posts Found</h2>
+                        <p>Try another keyword.</p>
+                        <a href="/">Back to Home</a>
+                    </div>
 
-    <% } %>
+                    <% } %>
 
 </div>

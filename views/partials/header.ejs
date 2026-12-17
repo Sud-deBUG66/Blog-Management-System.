@@ -1,31 +1,79 @@
-<div class="header">
-
-    <a href="/" class="header_logo">Blog</a>
+<header class="header">
+    <a href="/" class="header_logo">
+        <span class="logo-icon">B.</span>
+        <span>BlogSpace</span>
+    </a>
 
     <nav class="header_nav">
         <ul>
-            <li>
-                <a href="/" class="">Home</a>
-            </li>
-            <li>
-                <a href="/Create" class="">Create New Blog </a>
-            </li>
-            <li>
-                <a href="/profile" class="">Profile</a>
-            </li>
+            <li><a href="/">Home</a></li>
+
+            <% if (currentUser) { %>
+                <li><a href="/create">Create Blog</a></li>
+                <% } %>
         </ul>
     </nav>
 
-    <div class="header_button">
-        <button class="searchBtn" aria-expanded="false">
-            Search
-            <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M7.79167 13.4583C10.9213 13.4583 13.4583 10.9213 13.4583 7.79167C13.4583 4.66205 10.9213 2.125 7.79167 2.125C4.66205 2.125 2.125 4.66205 2.125 7.79167C2.125 10.9213 4.66205 13.4583 7.79167 13.4583Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M14.875 14.875L11.7938 11.7938" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+    <div class="header_actions">
+        <button class="searchBtn" type="button">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Search</span>
         </button>
-    </div>
 
-</div>
+        <div class="user-menu">
+            <button type="button" class="user-icon-btn" id="userMenuBtn" aria-label="Open user menu"
+                aria-expanded="false">
+                <% if (currentUser) { %>
+                    <%= currentUser.name.charAt(0).toUpperCase() %>
+                        <% } else { %>
+                            <i class="fa-regular fa-user"></i>
+                            <% } %>
+            </button>
+
+            <div class="user-dropdown" id="userDropdown">
+
+                <% if (currentUser) { %>
+                    <div class="dropdown-user-info">
+                        <strong>
+                            <%= currentUser.name %>
+                        </strong>
+                        <span>
+                            <%= currentUser.email %>
+                        </span>
+                    </div>
+
+                    <a href="/profile">
+                        <i class="fa-regular fa-id-card"></i>
+                        My Profile
+                    </a>
+
+                    <form action="/logout" method="POST">
+                        <button type="submit" class="logout-link">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Logout
+                        </button>
+                    </form>
+
+                    <% } else { %>
+                        <div class="dropdown-user-info">
+                            <strong>Welcome!</strong>
+                            <span>Sign in to your account</span>
+                        </div>
+
+                        <a href="/login">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            Login
+                        </a>
+
+                        <a href="/register">
+                            <i class="fa-solid fa-user-plus"></i>
+                            Create Account
+                        </a>
+                        <% } %>
+
+            </div>
+        </div>
+    </div>
+</header>
 
 <hr class="divider">

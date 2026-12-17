@@ -16,11 +16,14 @@ export async function getPostById(id) {
     return result.rows[0];
 }
 
-export async function createPost(title,content,author,image,category) {
-    await pool.query(
+export async function createPost(title, content, author, image, category) {
+    const result = await pool.query(
         `INSERT INTO posts
         (title, content, author, image, category)
-        VALUES ($1, $2, $3, $4, $5)`,
+        VALUES ($1, $2, $3, $4, $5)
+        RETURNING *`,
         [title, content, author, image, category]
     );
+    return result.rows[0];
 }
+

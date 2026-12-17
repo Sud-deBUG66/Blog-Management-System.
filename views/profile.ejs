@@ -1,0 +1,55 @@
+
+<div class="profile-page">
+
+    <div class="profile-card">
+
+        <div class="profile-avatar">
+            <%= currentUser ? currentUser.name.charAt(0).toUpperCase() : "G" %>
+        </div>
+
+        <h1>
+            <%= currentUser ? currentUser.name : "Guest User" %>
+        </h1>
+
+        <p class="profile-role">Blog Community Member</p>
+
+        <div class="profile-section">
+            <h2>About Me</h2>
+            <p>
+                Welcome to my blog profile. I enjoy sharing ideas,
+                knowledge and experiences through writing.
+            </p>
+        </div>
+
+        <% if (currentUser) { %>
+            <div class="profile-section">
+                <h2>Account Information</h2>
+
+                <p>
+                    <strong>Name:</strong>
+                    <%= currentUser.name %>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <%= currentUser.email %>
+                </p>
+
+                <p>
+                    <strong>Joined:</strong>
+                    <%= new Date(currentUser.created_at).toLocaleDateString("en-IN") %>
+                </p>
+            </div>
+
+            <form action="/logout" method="POST">
+                <button type="submit" class="auth-btn">
+                    Logout
+                </button>
+            </form>
+        <% } else { %>
+            <p>Please <a href="/login">login</a> to view your account details.</p>
+        <% } %>
+
+    </div>
+
+</div>

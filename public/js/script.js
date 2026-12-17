@@ -1,30 +1,28 @@
-/*---------search--------- */
-
+/*--------- SEARCH ---------*/
 const searchBtn = document.querySelector(".searchBtn");
 const searchBar = document.querySelector(".searchBar");
 const searchClose = document.querySelector("#searchClose");
-const pageContent = document.querySelector(".page-content");
 const searchInput = document.querySelector("#searchInput");
 
-searchBtn.addEventListener("click", () => {
-    searchBar.classList.add("open");
-    pageContent.classList.add("hide");
-    searchInput.focus();
-});
+if (searchBtn && searchBar && searchInput) {
 
-searchClose.addEventListener("click", () => {
-    searchBar.classList.remove("open");
-    pageContent.classList.remove("hide");
-});
+    searchBtn.addEventListener("click", () => {
+        searchBar.classList.add("open");
+        searchInput.focus();
+    });
 
-document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
+    searchClose?.addEventListener("click", () => {
         searchBar.classList.remove("open");
-        pageContent.classList.remove("hide");
-    }
-});
+    });
 
-/*---------  create write --------*/
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            searchBar.classList.remove("open");
+        }
+    });
+}
+
+/*--------- CREATE WRITE / PREVIEW ---------*/
 
 const writeTab = document.getElementById("writeTab");
 const previewTab = document.getElementById("previewTab");
@@ -32,49 +30,103 @@ const previewTab = document.getElementById("previewTab");
 const writeSection = document.getElementById("writeSection");
 const previewSection = document.getElementById("previewSection");
 
-writeTab.addEventListener("click", () => {
+if (writeTab && previewTab && writeSection && previewSection) {
 
-    writeTab.classList.add("active");
-    previewTab.classList.remove("active");
+    writeTab.addEventListener("click", () => {
+        writeTab.classList.add("active");
+        previewTab.classList.remove("active");
 
-    writeSection.style.display = "block";
-    previewSection.style.display = "none";
+        writeSection.style.display = "block";
+        previewSection.style.display = "none";
+    });
 
-});
+    previewTab.addEventListener("click", () => {
+        previewTab.classList.add("active");
+        writeTab.classList.remove("active");
 
-previewTab.addEventListener("click", () => {
+        writeSection.style.display = "none";
+        previewSection.style.display = "block";
+    });
+}
 
-    previewTab.classList.add("active");
-    writeTab.classList.remove("active");
+/*--------- LIVE PREVIEW ---------*/
 
-    writeSection.style.display = "none";
-    previewSection.style.display = "block";
-
-});
-
-/*--------- live preview --------*/
 const title = document.querySelector('[name="title"]');
 const category = document.querySelector('[name="category"]');
 const author = document.querySelector('[name="author"]');
 const content = document.querySelector('[name="content"]');
-const image = document.querySelector('#image');
+const image = document.getElementById("image");
 
-title.oninput = () =>
-    previewTitle.textContent = title.value || "Blog Title";
+const previewTitle = document.getElementById("previewTitle");
+const previewCategory = document.getElementById("previewCategory");
+const previewAuthor = document.getElementById("previewAuthor");
+const previewContent = document.getElementById("previewContent");
+const previewImage = document.getElementById("previewImage");
 
-category.onchange = () =>
-    previewCategory.textContent = category.value || "Category";
+if (title && previewTitle) {
+    title.addEventListener("input", () => {
+        previewTitle.textContent = title.value || "Blog Title";
+    });
+}
 
-author.oninput = () =>
-    previewAuthor.textContent = author.value || "Author";
+if (category && previewCategory) {
+    category.addEventListener("change", () => {
+        previewCategory.textContent = category.value || "Category";
+    });
+}
 
-content.oninput = () =>
-    previewContent.textContent =
-        content.value || "Your blog content will appear here...";
+if (author && previewAuthor) {
+    author.addEventListener("input", () => {
+        previewAuthor.textContent = author.value || "Author";
+    });
+}
 
-image.onchange = () => {
-    const file = image.files[0];
-    if(file){
-        previewImage.src = URL.createObjectURL(file);
-    }
-};
+if (content && previewContent) {
+    content.addEventListener("input", () => {
+        previewContent.textContent =
+            content.value || "Your blog content will appear here...";
+    });
+}
+
+/*--------- IMAGE PREVIEW ---------*/
+
+let imagePreviewURL = null;
+
+if (image && previewImage) {
+    image.addEventListener("change", () => {
+        const file = image.files[0];
+
+        if (!file) return;
+
+        if (imagePreviewURL) {
+            URL.revokeObjectURL(imagePreviewURL);
+        }
+
+        imagePreviewURL = URL.createObjectURL(file);
+        previewImage.src = imagePreviewURL;
+    });
+}
+
+
+
+// PREMIUM USER DROPDOWN
+
+const userMenuBtn = document.getElementById("userMenuBtn");
+const userDropdown = document.getElementById("userDropdown");
+
+if (userMenuBtn && userDropdown) {
+    userMenuBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+
+        const isOpen = userDropdown.classList.toggle("show");
+        userMenuBtn.setAttribute("aria-expanded", isOpen);
+    });
+
+    document.addEventListener("click", (event) => {
+        if (!userDropdown.contains(event.target)) {
+            userDropdown.classList.remove("show");
+            userMenuBtn.setAttribute("aria-expanded", "false");
+        }
+    });
+}
+
