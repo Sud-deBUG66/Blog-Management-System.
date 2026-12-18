@@ -15,12 +15,15 @@ export async function createUser(name, email, password) {
 // Find user by email
 export async function getUserByEmail(email) {
     const result = await pool.query(
-        "SELECT * FROM users WHERE email = $1",
+        `SELECT id, name, email, password, created_at
+         FROM users
+         WHERE email = $1`,
         [email]
     );
 
     return result.rows[0];
 }
+
 
 // Find user by ID
 export async function getUserById(id) {

@@ -1,6 +1,6 @@
 
 import express from "express";
-import upload from "../config/multer.js";
+import upload, { verifyUploadedImage } from "../config/multer.js";
 import {
     isAuthenticated,
     attachUser
@@ -40,6 +40,7 @@ router.post(
     "/create",
     isAuthenticated,
     upload.single("image"),
+    verifyUploadedImage,
     createNewPost
 );
 
@@ -54,6 +55,7 @@ router.post(
     "/edit/:id",
     isAuthenticated,
     upload.single("image"),
+    verifyUploadedImage,
     updatePost
 );
 

@@ -1,11 +1,28 @@
 
 import { getUserById } from "../models/user.js";
 
+
 // OPTIONAL AUTHENTICATION
 export async function attachUser(req, res, next) {
     try {
         if (req.session?.userId) {
-            req.user = await getUserById(req.session.userId);
+            const user = await getUserById(req.session.userId);
+
+            if (!user) {
+                return req.session.destroy((error) => {
+                    if (error) {
+                        console.error("Session destroy error:", error);
+                        return res.status(500).send("Session error");
+                    }
+
+                    req.user = null;
+                    next();
+                });
+            }
+
+            req.user = user;
+        } else {
+            req.user = null;
         }
 
         next();

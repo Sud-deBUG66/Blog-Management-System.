@@ -7,6 +7,9 @@ import { fileURLToPath } from "url";
 import routes from "./server/routes/main.js";
 import authRoutes from "./server/routes/auth.js";
 import { getUserById } from "./server/models/user.js";
+import helmet from "helmet";
+import connectPgSimple from "connect-pg-simple";
+import { pool } from "./server/config/db.js";
 
 dotenv.config();
 if (!process.env.SESSION_SECRET) {
@@ -17,13 +20,72 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.use(
+    helmet({
+        contentSecurityPolicy: {
+            directives: {
+                defaultSrc: ["'self'"],
+
+                scriptSrc: [
+                    "'self'",
+                    "https://kit.fontawesome.com"
+                ],
+
+                styleSrc: [
+                    "'self'",
+                    "'unsafe-inline'",
+                    "https://fonts.googleapis.com"
+                ],
+
+                fontSrc: [
+                    "'self'",
+                    "https://fonts.gstatic.com",
+                    "https://ka-f.fontawesome.com"
+                ],
+
+                imgSrc: [
+                    "'self'",
+                    "data:",
+                    "https://images.unsplash.com"
+                ],
+
+                connectSrc: [
+                    "'self'",
+                    "https://ka-f.fontawesome.com"
+                ]
+            }
+        }
+    })
+);
+
+if (process.env.NODE_ENV === "production") {
+    app.set("trust proxy", 1);
+}
+
 const port = process.env.PORT || 4000;
 
 // Body parsing middleware
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
+app.use(express.urlencoded({
+    extended: true,
+    limit: "10kb"
+}));
+
+app.use(express.json({
+    limit: "10kb"
+}));
+const PgSession = connectPgSimple(session);
+
+const sessionStore = new PgSession({
+    pool: pool,
+    tableName: "user_sessions",
+    createTableIfMissing: true
+});
+
+
 app.use(
     session({
+        name: "blogpro.sid",
+        store: sessionStore,
         secret: process.env.SESSION_SECRET,
         resave: false,
         saveUninitialized: false,
@@ -35,6 +97,7 @@ app.use(
         }
     })
 );
+
 
 app.use(async (req, res, next) => {
     try {

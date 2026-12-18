@@ -10,17 +10,38 @@ export async function registerUser(req, res) {
         const { name, email, password } = req.body;
 
         // Validate fields
-        if (!name?.trim() || !email?.trim() || !password) {
+
+        if (
+            typeof name !== "string" ||
+            typeof email !== "string" ||
+            typeof password !== "string"
+        ) {
+            return res.status(400).send("Invalid input");
+        }
+
+        const cleanName = name.trim();
+        const normalizedEmail = email.trim().toLowerCase();
+
+        if (!cleanName || !normalizedEmail || !password) {
             return res.status(400).send("All fields are required");
         }
 
-        if (password.length < 8) {
-            return res.status(400).send(
-                "Password must contain at least 8 characters"
-            );
+        if (cleanName.length > 60 || normalizedEmail.length > 254) {
+            return res.status(400).send("Input is too long");
         }
 
-        const normalizedEmail = email.trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+            return res.status(400).send("Invalid email address");
+        }
+
+        if (password.length < 8) {
+            return res.status(400).send("Password must contain at least 8 characters");
+        }
+
+        if (Buffer.byteLength(password, "utf8") > 72) {
+            return res.status(400).send("Password is too long");
+        }
+
 
         // Check whether email already exists
         const existingUser = await getUserByEmail(normalizedEmail);
@@ -34,7 +55,7 @@ export async function registerUser(req, res) {
 
         // Save user
         await createUser(
-            name.trim(),
+            cleanName,
             normalizedEmail,
             hashedPassword
         );
@@ -58,8 +79,19 @@ export async function loginUser(req, res) {
     try {
         const { email, password } = req.body;
 
-        if (!email?.trim() || !password) {
+        if (
+            typeof email !== "string" ||
+            typeof password !== "string"
+        ) {
+            return res.status(400).send("Invalid input");
+        }
+
+        if (!email.trim() || !password) {
             return res.status(400).send("Email and password are required");
+        }
+
+        if (Buffer.byteLength(password, "utf8") > 72) {
+            return res.status(400).send("Invalid email or password");
         }
 
         const normalizedEmail = email.trim().toLowerCase();
