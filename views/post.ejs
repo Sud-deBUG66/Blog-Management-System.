@@ -24,95 +24,87 @@
         <!-- FEATURED IMAGE -->
 
         <% if (post.image) { %>
-
             <div class="article-featured-image">
-
                 <img src="<%= post.image %>" alt="<%= post.title %>">
-
             </div>
-
-            <header class="article-header">
-
-                <span class="article-category">
-                    <i class="fa-solid fa-hashtag"></i>
-                    <%= post.category || "General" %>
-                </span>
-
-                <h1>
-                    <%= post.title %>
-                </h1>
-
-                <p class="article-intro">
-                    Explore this story and discover new ideas, insights
-                    and knowledge shared by our community.
-                </p>
-
-                <div class="article-author-details">
-
-                    <div class="article-author-icon">
-                        <%= post.author ? post.author.charAt(0).toUpperCase() : "A" %>
-                    </div>
-
-                    <div class="article-author-info">
-
-                        <strong>
-                            <%= post.author %>
-                        </strong>
-
-                        <span>Article Author</span>
-
-                    </div>
-
-                    <div class="article-meta-divider"></div>
-
-                    <div class="article-date">
-
-                        <i class="fa-regular fa-calendar"></i>
-
-                        <span>
-                            <%= post.created_at ? new Date(post.created_at).toLocaleDateString('en-IN', { day: '2-digit'
-                                , month: 'long' , year: 'numeric' }) : 'Date unavailable' %>
-                        </span>
-
-                    </div>
-
-                </div>
-
-            </header>
-
             <% } %>
 
-                <!-- ARTICLE BODY -->
+                <!-- ARTICLE HEADER -->
 
-                <div class="article-body">
+                <header class="article-header">
 
-                    <div class="article-body-content">
-                        <%= post.content %>
+                    <span class="article-category">
+                        <i class="fa-solid fa-hashtag"></i>
+                        <%= post.category || "General" %>
+                    </span>
+
+                    <h1>
+                        <%= post.title %>
+                    </h1>
+
+                    <p class="article-intro">
+                        Explore this story and discover new ideas, insights
+                        and knowledge shared by our community.
+                    </p>
+
+                    <div class="article-author-details">
+                        <div class="article-author-icon">
+                            <%= post.author ? post.author.charAt(0).toUpperCase() : "A" %>
+                        </div>
+
+                        <div class="article-author-info">
+                            <strong>
+                                <%= post.author %>
+                            </strong>
+                            <span>Article Author</span>
+                        </div>
+
+                        <div class="article-meta-divider"></div>
+
+                        <div class="article-date">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>
+                                <%= post.created_at ? new Date(post.created_at).toLocaleDateString('en-IN', {
+                                    day: '2-digit' , month: 'long' , year: 'numeric' }) : 'Date unavailable' %>
+                            </span>
+                        </div>
                     </div>
 
-                </div>
+                </header>
 
+                <% } %>
 
-                <!-- ARTICLE FOOTER -->
+                    <!-- ARTICLE BODY -->
 
-                <footer class="article-footer">
+                    <div class="article-body">
 
-                    <div class="article-footer-category">
-
-                        <span>Published in</span>
-
-                        <strong>
-                            <%= post.category || "General" %>
-                        </strong>
+                        <div class="article-body-content">
+                            <%= post.content %>
+                        </div>
 
                     </div>
 
-                    <a href="/posts" class="article-more-link">
-                        Discover More Articles
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
 
-                </footer>
+                    <!-- ARTICLE FOOTER -->
+
+                    <footer class="article-footer">
+
+                        <div class="article-footer-category">
+
+                            <span>Published in</span>
+
+                            <strong>
+                                <%= post.category || "General" %>
+                            </strong>
+
+                        </div>
+
+                        <a href="/posts" class="article-more-link">
+                            Discover More Articles
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </footer>
 
     </article>
 

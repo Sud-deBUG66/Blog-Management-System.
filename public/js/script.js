@@ -226,3 +226,27 @@ document.querySelectorAll(".toggle-password").forEach(button => {
     });
 
 });
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const deleteForms = document.querySelectorAll(".delete-post-form");
+
+    deleteForms.forEach((form) => {
+
+        form.addEventListener("submit", (event) => {
+
+            const confirmDelete = confirm(
+                "Are you sure you want to delete this post?"
+            );
+
+            if (!confirmDelete) {
+                event.preventDefault();
+            }
+
+        });
+
+    });
+
+});
