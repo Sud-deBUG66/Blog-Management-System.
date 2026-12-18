@@ -22,4 +22,17 @@ pool.on("error", (err) => {
     console.error("Unexpected PostgreSQL error:", err);
 });
 
+pool.query(`
+    SELECT
+        current_database() AS database,
+        current_user AS db_user,
+        inet_server_addr() AS server
+`)
+.then(result => {
+    console.log("CONNECTED DATABASE:", result.rows[0]);
+})
+.catch(error => {
+    console.error("DATABASE CHECK ERROR:", error);
+});
+
 export { pool };

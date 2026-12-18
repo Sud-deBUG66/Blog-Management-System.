@@ -1,66 +1,86 @@
-<div class="edit-container">
+<section class="editor-page">
 
-    <h1>Edit Blog</h1>
+    <div class="editor-heading">
+        <div>
+            <span class="section-subtitle">CONTENT MANAGEMENT</span>
+            <h1>Edit Blog Post</h1>
+            <p>Update your article and save your changes.</p>
+        </div>
+    </div>
 
-    <form class="create_form" action="/edit/<%= post.id %>" method="POST" enctype="multipart/form-data">
+    <div class="editor-card">
 
-        <label>Title</label><br>
-        <input type="text" name="title" value="<%= post.title %>" required>
+        <form class="create_form" action="/edit/<%= post.id %>" method="POST" enctype="multipart/form-data">
 
-        <br><br>
+            <div class="form-group">
+                <label for="title">Post Title</label>
 
-        <label>Category</label><br>
-        <select name="category" required>
-            <option value="">Select Category</option>
+                <input type="text" id="title" name="title" value="<%= post.title %>" required>
+            </div>
 
-            <% const categories=[ "Programming" , "Web Development" , "Database" , "AI" , "Technology" , "Travel" ]; %>
+            <div class="form-row">
 
-                <% categories.forEach(category=> { %>
-                    <option value="<%= category %>" <%=post.category===category ? "selected" : "" %>
-                        >
-                        <%= category %>
-                    </option>
-                    <% }) %>
-        </select>
+                <div class="form-group">
+                    <label for="category">Category</label>
 
-        <br><br>
+                    <select id="category" name="category" required>
+                        <option value="Technology" <%=post.category==="Technology" ? "selected" : "" %>>Technology
+                        </option>
+                        <option value="Programming" <%=post.category==="Programming" ? "selected" : "" %>>Programming
+                        </option>
+                        <option value="Web Development" <%=post.category==="Web Development" ? "selected" : "" %>>Web
+                            Development</option>
+                        <option value="Lifestyle" <%=post.category==="Lifestyle" ? "selected" : "" %>>Lifestyle</option>
+                        <option value="Education" <%=post.category==="Education" ? "selected" : "" %>>Education</option>
+                        <option value="Business" <%=post.category==="Business" ? "selected" : "" %>>Business</option>
+                        <option value="Other" <%=post.category==="Other" ? "selected" : "" %>>Other</option>
+                    </select>
+                </div>
 
-        <label>Content</label><br>
-        <textarea name="content" rows="10" required><%= post.content %></textarea>
+                <div class="form-group">
+                    <label for="author">Author Name</label>
 
-        <br><br>
+                    <input type="text" id="author" name="author" value="<%= post.author %>" required>
+                </div>
 
-        <input type="hidden" name="author" value="<%= currentUser ? currentUser.name : post.author %>">
+            </div>
 
-        <br><br>
+            <div class="form-group">
+                <label for="content">Blog Content</label>
 
-        <hr class="divider">
+                <textarea id="content" name="content" rows="12" required><%= post.content %></textarea>
+            </div>
 
-        <div class="Create-actions">
+            <div class="form-group">
+                <label for="image">Change Featured Image</label>
 
-            <label for="image" class="cover-button">
-                Change Cover
                 <% if (post.image) { %>
-                    <div class="current-cover">
-                        <p>Current Cover Image:</p>
-                        <img src="<%= post.image %>" alt="Current blog cover" width="200">
+                    <div class="current-image">
+                        <p>Current Image</p>
+                        <img src="<%= post.image %>" alt="Current blog image" style="max-width: 220px;">
                     </div>
                     <% } %>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="22" fill="currentColor"
-                            class="bi bi-paperclip" viewBox="0 0 16 16">
-                            <path
-                                d="M4.5 3a2.5 2.5 0 0 1 5 0v9a1.5 1.5 0 0 1-3 0V5a.5.5 0 0 1 1 0v7a.5.5 0 0 0 1 0V3a1.5 1.5 0 1 0-3 0v9a2.5 2.5 0 0 0 5 0V5a.5.5 0 0 1 1 0v7a3.5 3.5 0 1 1-7 0z" />
-                        </svg>
-            </label>
 
-            <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp" hidden>
+                        <input type="file" id="image" name="image" accept="image/*">
 
-            <button class="btn2" type="submit">
-                Update Post
-            </button>
+                        <small>Leave empty to keep the current image.</small>
+            </div>
 
-        </div>
+            <div class="editor-actions">
 
-    </form>
+                <a href="/post/<%= post.id %>" class="secondary-btn">
+                    Cancel
+                </a>
 
-</div>
+                <button type="submit" class="primary-btn">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>

@@ -1,76 +1,136 @@
-<div class="post-page">
+<section class="article-page">
 
-    <!-- Left Side -->
-    <div class="post-container">
+    <!-- ARTICLE NAVIGATION -->
 
-        <% if (post.image) { %>
-            <img class="cover-image" src="<%= post.image %>" alt="<%= post.title %>">
-            <% } else { %>
-                <div class="image-placeholder">
-                    No Cover Image
-                </div>
-                <% } %>
+    <div class="article-topbar">
 
-                    <span class="category">
-                        <%= post.category %>
-                    </span>
+        <a href="/" class="article-back-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Home
+        </a>
 
-                    <h1>
-                        <%= post.title %>
-                    </h1>
-
-                    <div class="post-meta">
-                        <span>
-                            <i class="fa-solid fa-user"></i>
-                            <%= post.author %>
-                        </span>
-
-                        <span>
-                            <i class="fa-solid fa-calendar"></i>
-                            <%= new Date(post.created_at).toLocaleDateString('en-IN', { day: '2-digit' , month: 'short'
-                                , year: 'numeric' }) %>
-                        </span>
-
-                        <span>
-                            <i class="fa-solid fa-clock"></i>
-                            <%= new Date(post.created_at).toLocaleTimeString('en-IN', { hour: '2-digit' ,
-                                minute: '2-digit' , hour12: true }) %>
-                        </span>
-                    </div>
-
-                    <div class="content">
-                        <p>
-                            <%= post.content %>
-                        </p>
-                    </div>
+        <a href="/posts" class="article-category-link">
+            Explore Categories
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
 
     </div>
 
-    <!-- Right Side -->
-    <aside class="actions-card">
 
-        <h3>Actions</h3>
+    <!-- ARTICLE CONTENT -->
 
-        <a href="/edit/<%= post.id %>" class="action-btn edit">
-            <i class="fa-solid fa-pen"></i>
-            Edit Post
+    <article class="article-wrapper">
+
+        <!-- FEATURED IMAGE -->
+
+        <% if (post.image) { %>
+
+            <div class="article-featured-image">
+
+                <img src="<%= post.image %>" alt="<%= post.title %>">
+
+            </div>
+
+            <header class="article-header">
+
+                <span class="article-category">
+                    <i class="fa-solid fa-hashtag"></i>
+                    <%= post.category || "General" %>
+                </span>
+
+                <h1>
+                    <%= post.title %>
+                </h1>
+
+                <p class="article-intro">
+                    Explore this story and discover new ideas, insights
+                    and knowledge shared by our community.
+                </p>
+
+                <div class="article-author-details">
+
+                    <div class="article-author-icon">
+                        <%= post.author ? post.author.charAt(0).toUpperCase() : "A" %>
+                    </div>
+
+                    <div class="article-author-info">
+
+                        <strong>
+                            <%= post.author %>
+                        </strong>
+
+                        <span>Article Author</span>
+
+                    </div>
+
+                    <div class="article-meta-divider"></div>
+
+                    <div class="article-date">
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                        <span>
+                            <%= post.created_at ? new Date(post.created_at).toLocaleDateString('en-IN', { day: '2-digit'
+                                , month: 'long' , year: 'numeric' }) : 'Date unavailable' %>
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <% } %>
+
+                <!-- ARTICLE BODY -->
+
+                <div class="article-body">
+
+                    <div class="article-body-content">
+                        <%= post.content %>
+                    </div>
+
+                </div>
+
+
+                <!-- ARTICLE FOOTER -->
+
+                <footer class="article-footer">
+
+                    <div class="article-footer-category">
+
+                        <span>Published in</span>
+
+                        <strong>
+                            <%= post.category || "General" %>
+                        </strong>
+
+                    </div>
+
+                    <a href="/posts" class="article-more-link">
+                        Discover More Articles
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </footer>
+
+    </article>
+
+
+    <!-- BACK TO BLOG -->
+
+    <div class="article-bottom">
+
+        <div>
+            <h3>Enjoyed this article?</h3>
+            <p>Continue exploring more stories on BlogPro.</p>
+        </div>
+
+        <a href="/" class="article-home-btn">
+            Explore More Posts
+            <i class="fa-solid fa-arrow-right"></i>
         </a>
 
-        <form action="/delete/<%= post.id %>" method="POST"
-            onsubmit="return confirm('Are you sure you want to delete this post?');">
+    </div>
 
-            <button class="action-btn delete" type="submit">
-                <i class="fa-solid fa-trash"></i>
-                Delete Post
-            </button>
-
-        </form>
-
-        <a href="/" class="action-btn back">
-            <i class="fa-solid fa-house"></i>
-            Back Home
-        </a>
-
-    </aside>
-
-</div>
+</section>

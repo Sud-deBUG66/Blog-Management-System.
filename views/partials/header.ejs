@@ -1,27 +1,47 @@
-<header class="header">
-    <a href="/" class="header_logo">
+<header class="topbar">
+
+    <!-- Logo -->
+    <a href="/" class="topbar_logo">
         <span class="logo-icon">B.</span>
-        <span>BlogSpace</span>
+        <span>BlogPro</span>
     </a>
 
-    <nav class="header_nav">
-        <ul>
-            <li><a href="/">Home</a></li>
+    <!-- Navigation -->
+    <nav class="topbar_nav">
 
-            <% if (currentUser) { %>
-                <li><a href="/create">Create Blog</a></li>
-                <% } %>
-        </ul>
+        <a href="/" class="nav-link active">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+
+        <a href="/posts" class="nav-link">
+            <i class="fa-solid fa-file-lines"></i>
+            Posts
+        </a>
+
+        <a href="/create" class="nav-link">
+            <i class="fa-solid fa-plus"></i>
+            Add New Post
+        </a>
+
     </nav>
 
-    <div class="header_actions">
-        <button class="searchBtn" type="button">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <span>Search</span>
-        </button>
+    <!-- Right side actions -->
+    <div class="topbar_actions">
 
+        <!-- Search -->
+        <form action="/search" method="POST" class="navbar-search">
+            <input type="search" name="searchTerm" placeholder="Search posts..." aria-label="Search posts" required>
+
+            <button type="submit" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </form>
+
+        <!-- Profile menu -->
         <div class="user-menu">
-            <button type="button" class="user-icon-btn" id="userMenuBtn" aria-label="Open user menu"
+
+            <button type="button" class="user-icon-btn" id="userMenuBtn" aria-label="Open profile menu"
                 aria-expanded="false">
                 <% if (currentUser) { %>
                     <%= currentUser.name.charAt(0).toUpperCase() %>
@@ -33,6 +53,7 @@
             <div class="user-dropdown" id="userDropdown">
 
                 <% if (currentUser) { %>
+
                     <div class="dropdown-user-info">
                         <strong>
                             <%= currentUser.name %>
@@ -43,8 +64,13 @@
                     </div>
 
                     <a href="/profile">
-                        <i class="fa-regular fa-id-card"></i>
+                        <i class="fa-regular fa-user"></i>
                         My Profile
+                    </a>
+
+                    <a href="/profile">
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
                     </a>
 
                     <form action="/logout" method="POST">
@@ -55,8 +81,9 @@
                     </form>
 
                     <% } else { %>
+
                         <div class="dropdown-user-info">
-                            <strong>Welcome!</strong>
+                            <strong>Welcome to BlogPro!</strong>
                             <span>Sign in to your account</span>
                         </div>
 
@@ -69,11 +96,13 @@
                             <i class="fa-solid fa-user-plus"></i>
                             Create Account
                         </a>
+
                         <% } %>
 
             </div>
-        </div>
-    </div>
-</header>
 
-<hr class="divider">
+        </div>
+
+    </div>
+
+</header>

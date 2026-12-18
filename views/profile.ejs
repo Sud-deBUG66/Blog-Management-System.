@@ -1,55 +1,110 @@
+<section class="profile-page">
 
-<div class="profile-page">
+    <div class="editor-heading">
+        <div>
+            <span class="section-subtitle">ACCOUNT MANAGEMENT</span>
+            <h1>My Profile</h1>
+            <p>Manage your personal information and account settings.</p>
+        </div>
+    </div>
+
+
+    <!-- PROFILE CARD -->
 
     <div class="profile-card">
 
-        <div class="profile-avatar">
-            <%= currentUser ? currentUser.name.charAt(0).toUpperCase() : "G" %>
-        </div>
+        <div class="profile-cover"></div>
 
-        <h1>
-            <%= currentUser ? currentUser.name : "Guest User" %>
-        </h1>
+        <div class="profile-main">
 
-        <p class="profile-role">Blog Community Member</p>
-
-        <div class="profile-section">
-            <h2>About Me</h2>
-            <p>
-                Welcome to my blog profile. I enjoy sharing ideas,
-                knowledge and experiences through writing.
-            </p>
-        </div>
-
-        <% if (currentUser) { %>
-            <div class="profile-section">
-                <h2>Account Information</h2>
-
-                <p>
-                    <strong>Name:</strong>
-                    <%= currentUser.name %>
-                </p>
-
-                <p>
-                    <strong>Email:</strong>
-                    <%= currentUser.email %>
-                </p>
-
-                <p>
-                    <strong>Joined:</strong>
-                    <%= new Date(currentUser.created_at).toLocaleDateString("en-IN") %>
-                </p>
+            <div class="profile-avatar">
+                <%= currentUser ? currentUser.name.charAt(0).toUpperCase() : "U" %>
             </div>
 
-            <form action="/logout" method="POST">
-                <button type="submit" class="auth-btn">
-                    Logout
-                </button>
-            </form>
-        <% } else { %>
-            <p>Please <a href="/login">login</a> to view your account details.</p>
-        <% } %>
+            <div class="profile-info">
+
+                <h2>
+                    <%= currentUser ? currentUser.name : "User" %>
+                </h2>
+
+                <p>
+                    <i class="fa-regular fa-envelope"></i>
+                    <%= currentUser ? currentUser.email : "" %>
+                </p>
+
+                <span class="profile-badge">
+                    <i class="fa-solid fa-circle-check"></i>
+                    BlogPro Member
+                </span>
+
+            </div>
+
+        </div>
 
     </div>
 
-</div>
+
+    <!-- ACCOUNT SETTINGS -->
+
+    <div class="settings-card">
+
+        <div class="settings-heading">
+            <div>
+                <h2>Account Settings</h2>
+                <p>View your account information.</p>
+            </div>
+
+            <i class="fa-solid fa-gear"></i>
+        </div>
+
+
+        <div class="settings-item">
+            <div>
+                <strong>Full Name</strong>
+                <p>
+                    <%= currentUser ? currentUser.name : "" %>
+                </p>
+            </div>
+
+            <i class="fa-regular fa-user"></i>
+        </div>
+
+
+        <div class="settings-item">
+            <div>
+                <strong>Email Address</strong>
+                <p>
+                    <%= currentUser ? currentUser.email : "" %>
+                </p>
+            </div>
+
+            <i class="fa-regular fa-envelope"></i>
+        </div>
+
+
+        <div class="settings-item">
+            <div>
+                <strong>Account Type</strong>
+                <p>Registered Member</p>
+            </div>
+
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+
+    </div>
+
+
+    <!-- ACCOUNT ACTIONS -->
+
+    <div class="profile-actions">
+
+        <form action="/logout" method="POST">
+            <button type="submit" class="delete-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+</section>

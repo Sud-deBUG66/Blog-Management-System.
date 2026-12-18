@@ -1,11 +1,13 @@
+
 import express from "express";
 import upload from "../config/multer.js";
 import {
-    isAuthenticated
+    isAuthenticated,
+    attachUser
 } from "../middleware/authMiddleware.js";
-
 import {
     getAllPosts,
+    showManagePosts,
     searchPosts,
     showCreatePage,
     createNewPost,
@@ -19,10 +21,16 @@ import {
 const router = express.Router();
 
 // HOME PAGE
-router.get("/", getAllPosts);
+router.get("/", attachUser, getAllPosts);
+
+// SINGLE POST PAGE
+router.get("/posts/:id", attachUser, showPost);
+
+// MANAGE POSTS PAGE
+router.get("/posts", isAuthenticated, showManagePosts);
 
 // SEARCH POSTS
-router.post("/search", searchPosts);
+router.post("/search", attachUser, searchPosts);
 
 // CREATE POST PAGE
 router.get("/create", isAuthenticated, showCreatePage);
@@ -35,11 +43,8 @@ router.post(
     createNewPost
 );
 
-// SINGLE POST PAGE
-router.get("/post/:id", showPost);
-
 // PROFILE PAGE
-router.get("/profile", showProfile);
+router.get("/profile", isAuthenticated, showProfile);
 
 // EDIT POST PAGE
 router.get("/edit/:id", isAuthenticated, showEditPage);
@@ -53,6 +58,11 @@ router.post(
 );
 
 // DELETE POST
-router.post("/delete/:id", isAuthenticated, deletePost);
+router.post(
+    "/delete/:id",
+    isAuthenticated,
+    deletePost
+);
+
 
 export default router;

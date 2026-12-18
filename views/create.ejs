@@ -1,93 +1,136 @@
-<div class="Create-tabs">
+<section class="editor-page">
 
-    <button class="tab-btn active" id="writeTab">
-        Write
-    </button>
+    <div class="editor-heading">
+        <div>
+            <span class="section-subtitle">CONTENT MANAGEMENT</span>
+            <h1>Create New Post</h1>
+            <p>Share your thoughts, ideas and knowledge with the world.</p>
+        </div>
 
-    <button class="tab-btn" id="previewTab">
-        Preview
-    </button>
+        <a href="/" class="secondary-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Home
+        </a>
+    </div>
 
-</div>
 
-<div id="writeSection">
+    <!-- WRITE AND PREVIEW TABS -->
 
-    <form class="create_form" action="/create" method="POST" enctype="multipart/form-data">
+    <div class="editor-card">
 
-        <label>Title</label><br>
-        <input type="text" name="title" placeholder="Enter blog title" maxlength="150" required>
+        <div class="Create-tabs">
 
-        <br><br>
+            <button type="button" class="tab-btn active" id="writeTab">
+                <i class="fa-solid fa-pen"></i>
+                Write
+            </button>
 
-        <label>Category</label><br>
-        <select name="category" required>
-            <option value="">Select Category</option>
-            <option value="Programming">Programming</option>
-            <option value="Web Development">Web Development</option>
-            <option value="Database">Database</option>
-            <option value="AI">AI</option>
-            <option value="Technology">Technology</option>
-            <option value="Travel">Travel</option>
-        </select>
-
-        <br><br>
-
-        <label>Content</label><br>
-        <textarea name="content" rows="10" placeholder="Write your blog..." required></textarea>
-
-        <br><br>
-
-        <input type="hidden" name="author" value="<%= currentUser ? currentUser.name : '' %>">
-        
-        <br><br>
-
-        <hr class="divider">
-
-        <div class="Create-actions">
-
-            <label for="image" class="cover-button">
-                ADD COVER
-                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="22" fill="currentColor"
-                    class="bi bi-paperclip" viewBox="0 0 16 16">
-                    <path
-                        d="M4.5 3a2.5 2.5 0 0 1 5 0v9a1.5 1.5 0 0 1-3 0V5a.5.5 0 0 1 1 0v7a.5.5 0 0 0 1 0V3a1.5 1.5 0 1 0-3 0v9a2.5 2.5 0 0 0 5 0V5a.5.5 0 0 1 1 0v7a3.5 3.5 0 1 1-7 0z" />
-                </svg>
-            </label>
-
-            <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp" required hidden>
-
-            <button class="btn2" type="submit">
-                PUBLISH
-                <i class="fa-solid fa-paper-plane"></i>
+            <button type="button" class="tab-btn" id="previewTab">
+                <i class="fa-regular fa-eye"></i>
+                Preview
             </button>
 
         </div>
 
-    </form>
-</div>
 
-<div id="previewSection" style="display:none;">
+        <!-- WRITE SECTION -->
 
-    <div class="preview-card">
+        <div id="writeSection">
 
-        <img id="previewImage" src="/images/default.jpg" alt="Preview">
+            <form class="create_form" action="/create" method="POST" enctype="multipart/form-data">
 
-        <span id="previewCategory" class="category">
-            Category
-        </span>
+                <div class="form-group">
+                    <label for="title">Post Title</label>
 
-        <h2 id="previewTitle">
-            Blog Title
-        </h2>
+                    <input type="text" id="title" name="title" placeholder="Enter an attractive blog title..." required>
+                </div>
 
-        <p id="previewContent">
-            Your blog content will appear here...
-        </p>
 
-        <div class="blog-info">
-            <span id="previewAuthor">Author</span>
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+
+                        <select id="category" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Programming">Programming</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Lifestyle">Lifestyle</option>
+                            <option value="Education">Education</option>
+                            <option value="Business">Business</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="author">Author Name</label>
+
+                        <input type="text" id="author" name="author" value="<%= currentUser ? currentUser.name : '' %>"
+                            placeholder="Enter author name" required>
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+                    <label for="content">Blog Content</label>
+
+                    <textarea id="content" name="content" rows="12" placeholder="Start writing your story..."
+                        required></textarea>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="image">Featured Image</label>
+
+                    <input type="file" id="image" name="image" accept="image/*">
+
+                    <small>Upload an image to make your blog more attractive.</small>
+                </div>
+
+
+                <div class="editor-actions">
+
+                    <a href="/" class="secondary-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="primary-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Publish Post
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- PREVIEW SECTION -->
+
+        <div id="previewSection" style="display: none;">
+
+            <div class="preview-content">
+
+                <span id="previewCategory">Category</span>
+
+                <h2 id="previewTitle">Your post title will appear here</h2>
+
+                <p id="previewAuthor">By Author</p>
+
+                <img id="previewImage" src="" alt="Blog preview" style="display: none;">
+
+                <div id="previewContent">
+                    Your blog content will appear here.
+                </div>
+
+            </div>
+
         </div>
 
     </div>
 
-</div>
+</section>
