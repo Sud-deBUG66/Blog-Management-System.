@@ -43,11 +43,14 @@ app.use(
                     "https://ka-f.fontawesome.com"
                 ],
 
+
                 imgSrc: [
                     "'self'",
                     "data:",
+                    "blob:",
                     "https://images.unsplash.com"
                 ],
+
 
                 connectSrc: [
                     "'self'",
